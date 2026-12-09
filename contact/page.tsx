@@ -30,7 +30,7 @@ export default function Contact() {
                   Email
                 </p>
                 <p className="text-sm font-semibold">
-                  ldeasis...@ncf.edu.ph
+                  fosera@ncf.edu.ph
                 </p>
               </div>
             </CardContent>
@@ -43,7 +43,7 @@ export default function Contact() {
                 <p className="text-xs text-muted-foreground font-medium">
                   Phone
                 </p>
-                <p className="text-sm font-semibold">+1 (555) 000-0000</p>
+                <p className="text-sm font-semibold">+63 900 000 0000</p>
               </div>
             </CardContent>
           </Card>
@@ -67,7 +67,7 @@ export default function Contact() {
           <CardHeader>
             <CardTitle>Send a Message</CardTitle>
             <CardDescription>
-              Fill out the form below and I'll get back to you soon.
+              Fill out the form below and I&apos;ll get back to you soon.
             </CardDescription>
           </CardHeader>
 
@@ -83,7 +83,7 @@ export default function Contact() {
                   </label>
                   <Input
                     id="name"
-                    placeholder="ld... De Asis Jr."
+                    placeholder="Franzen Osera"
                     required
                   />
                 </div>
@@ -98,7 +98,7 @@ export default function Contact() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="ldeasis...@ncf.edu.ph"
+                    placeholder="fosera@ncf.edu.ph"
                     required
                   />
                 </div>

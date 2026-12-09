@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lysander De Asis | Frontend Developer</title>
+  <title>Franzen Osera | Web Developer & UI Designer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            obsidian: '#09090b',
-            surface: '#111115',
-            accent: '#38bdf8',
-            indigoGlow: '#818cf8',
+            cream: '#FAF9F6',
+            ink: '#141413',
+            muted: '#5C5C58',
+            terracotta: '#D95D39',
+            sage: '#2E6F40',
           }
         }
       }
@@ -28,305 +30,320 @@
   </script>
   <style>
     body {
-      background-color: #09090b;
-      color: #f4f4f5;
+      background-color: #FAF9F6;
+      color: #141413;
       overflow-x: hidden;
     }
-    .glass-card {
-      background: rgba(24, 24, 27, 0.55);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .bento-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E4DD;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 12px 35px -10px rgba(56, 189, 248, 0.14);
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: #141413;
+      box-shadow: 6px 6px 0px #141413;
     }
-    .bg-grid {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    .pill-btn {
+      transition: all 0.2s ease;
     }
-    .gradient-text {
-      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .pill-btn.active {
+      background-color: #141413;
+      color: #FAF9F6;
+      border-color: #141413;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="font-sans antialiased selection:bg-[#D95D39] selection:text-white">
 
-  <!-- Ambient Glows & Grid -->
-  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
-  <div class="fixed top-[-15%] left-[-10%] w-[480px] h-[480px] rounded-full bg-sky-500/10 blur-[130px] pointer-events-none z-0"></div>
-  <div class="fixed bottom-[-15%] right-[-10%] w-[480px] h-[480px] rounded-full bg-indigo-500/10 blur-[130px] pointer-events-none z-0"></div>
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#09090b]/80 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-2.5 font-mono font-semibold text-sm tracking-tight text-white">
-        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
-        <span>lysander<span class="text-sky-400">.dev</span></span>
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-50 px-4">
+    <div class="max-w-5xl mx-auto bg-white/90 backdrop-blur-md border border-[#E6E4DD] rounded-full px-5 h-14 flex items-center justify-between shadow-sm">
+      <a href="#home" class="flex items-center gap-2 font-bold text-sm tracking-tight">
+        <span class="w-6 h-6 rounded-full bg-[#141413] text-white flex items-center justify-center font-mono text-xs">FO</span>
+        <span>Franzen Osera</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
-        <a href="#home" class="hover:text-white transition">Home</a>
-        <a href="#skills" class="hover:text-white transition">Tech Stack</a>
-        <a href="#projects" class="hover:text-white transition">Projects</a>
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-muted">
+        <a href="#home" class="hover:text-ink transition">Overview</a>
+        <a href="#work" class="hover:text-ink transition">Work</a>
+        <a href="#stack" class="hover:text-ink transition">Expertise</a>
+        <a href="#about" class="hover:text-ink transition">Story</a>
       </nav>
 
-      <a href="#contact" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-zinc-950 transition shadow-[0_0_20px_rgba(56,189,248,0.3)]">
-        Hire Me
+      <a href="#contact" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#D95D39] hover:bg-[#c24d2b] text-white transition">
+        Let's Talk
       </a>
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-24">
 
-    <!-- HERO SECTION -->
-    <section id="home" class="pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-300 text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Available for Frontend Roles & Freelance
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
-          Hi, I'm <span class="gradient-text">Lysander De Asis</span>.<br />
-          I build fast, clean web interfaces.
-        </h1>
-
-        <p class="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
-          Frontend Web Developer focused on responsive UI architecture, smooth interactions, and turning complex ideas into accessible, modern web experiences.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#projects" class="px-6 py-3 rounded-xl font-semibold text-sm bg-white text-zinc-950 hover:bg-zinc-200 transition">
-            View My Projects
-          </a>
-          <a href="#contact" class="px-6 py-3 rounded-xl font-semibold text-sm glass-card text-zinc-200 hover:text-white">
-            Get In Touch
-          </a>
-        </div>
-
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.08] max-w-md">
-          <div>
-            <p class="text-xl font-bold text-white">10+</p>
-            <p class="text-xs text-zinc-400">Web Projects</p>
-          </div>
-          <div>
-            <p class="text-xl font-bold text-white">100%</p>
-            <p class="text-xs text-zinc-400">Responsive UI</p>
-          </div>
-          <div>
-            <p class="text-xl font-bold text-white">PH</p>
-            <p class="text-xs text-zinc-400">Based in Philippines</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Code Window -->
-      <div class="lg:col-span-5">
-        <div class="glass-card rounded-2xl overflow-hidden shadow-2xl">
-          <div class="px-4 py-3 border-b border-white/[0.08] bg-white/[0.02] flex items-center justify-between">
-            <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-            </div>
-            <span class="font-mono text-xs text-zinc-400">developer.ts</span>
-            <button onclick="copyProfileCode()" id="copyBtn" class="text-xs font-mono text-sky-400 hover:text-sky-300">Copy</button>
-          </div>
-          <pre id="profileCode" class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-zinc-300 overflow-x-auto"><code><span class="text-indigo-400">const</span> <span class="text-sky-300">developer</span> = {
-  <span class="text-zinc-400">name:</span> <span class="text-emerald-300">"Lysander De Asis"</span>,
-  <span class="text-zinc-400">role:</span> <span class="text-emerald-300">"Frontend Developer"</span>,
-  <span class="text-zinc-400">focus:</span> [
-    <span class="text-emerald-300">"Responsive Web Design"</span>,
-    <span class="text-emerald-300">"Modern JavaScript / React"</span>,
-    <span class="text-emerald-300">"UI/UX Implementation"</span>
-  ],
-  <span class="text-zinc-400">openToWork:</span> <span class="text-amber-300">true</span>
-};</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- TECH STACK SECTION -->
-    <section id="skills" class="py-20 border-t border-white/[0.07]">
-      <div class="mb-12">
-        <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">01 / Tech Stack</p>
-        <h2 class="text-3xl font-bold text-white">Tools & Technologies</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="glass-card p-6 rounded-2xl">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 font-mono font-bold mb-4"></></div>
-          <h3 class="font-semibold text-lg text-white mb-2">Core Frontend</h3>
-          <p class="text-sm text-zinc-400 mb-4">Semantic markup, modern layouts, and clean client-side logic.</p>
-          <div class="flex flex-wrap gap-2 text-xs font-mono">
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">HTML5</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">CSS3</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">JavaScript (ES6+)</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">TypeScript</span>
-          </div>
-        </div>
-
-        <div class="glass-card p-6 rounded-2xl">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-mono font-bold mb-4">UI</div>
-          <h3 class="font-semibold text-lg text-white mb-2">Frameworks & Styling</h3>
-          <p class="text-sm text-zinc-400 mb-4">Component-driven architecture and rapid utility-first styling.</p>
-          <div class="flex flex-wrap gap-2 text-xs font-mono">
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">React</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">Next.js</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">Tailwind CSS</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">Responsive Design</span>
-          </div>
-        </div>
-
-        <div class="glass-card p-6 rounded-2xl sm:col-span-2 lg:col-span-1">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">GIT</div>
-          <h3 class="font-semibold text-lg text-white mb-2">Workflow & Deployment</h3>
-          <p class="text-sm text-zinc-400 mb-4">Version control, API integration, and fast cloud hosting.</p>
-          <div class="flex flex-wrap gap-2 text-xs font-mono">
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">Git & GitHub</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">REST APIs</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">Vercel</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/5 text-zinc-200">Figma</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED PROJECTS SECTION -->
-    <section id="projects" class="py-20 border-t border-white/[0.07]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <!-- HERO BENTO GRID -->
+    <section id="home" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      <!-- Main Intro Card -->
+      <div class="md:col-span-8 bento-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">02 / Selected Work</p>
-          <h2 class="text-3xl font-bold text-white">Featured Projects</h2>
-        </div>
-        <p class="text-xs text-zinc-400 font-mono">Tip: Edit projects sa PROJECTS array sa baba ng script</p>
-      </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2E6F40]/10 text-[#2E6F40] text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#2E6F40] animate-ping"></span>
+            Open for Web Dev & UI Projects • Naga City, PH
+          </div>
 
-      <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.06] text-ink">
+            Crafting thoughtful web products with <span class="font-serif italic font-normal text-[#D95D39]">clarity & precision.</span>
+          </h1>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-20 border-t border-white/[0.07]">
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5">
-          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">03 / Background</p>
-          <h2 class="text-3xl font-bold text-white mb-4">About Me</h2>
-          <p class="text-zinc-400 leading-relaxed text-sm sm:text-base">
-            I am a passionate frontend developer dedicated to crafting intuitive digital products. I bridge design and engineering by writing maintainable code, optimizing page speed, and ensuring every screen size looks intentional.
+          <p class="text-muted text-base sm:text-lg mt-5 max-w-xl leading-relaxed">
+            I’m <strong class="text-ink font-semibold">Franzen Osera</strong>, a Web Developer & UI Designer turning complex workflows into clean, accessible, and fast digital experiences.
           </p>
         </div>
 
-        <div class="lg:col-span-7 space-y-4">
-          <div class="glass-card p-5 rounded-2xl">
-            <span class="font-mono text-xs text-sky-400">Frontend Web Development</span>
-            <h3 class="font-semibold text-white text-base mt-1">Modern UI & Interactive Web Apps</h3>
-            <p class="text-sm text-zinc-400 mt-1">Building responsive landing pages, dashboards, and web applications using HTML, CSS, JavaScript, and React.</p>
+        <div class="flex flex-wrap items-center gap-3 pt-8 mt-8 border-t border-[#E6E4DD]">
+          <a href="#work" class="px-6 py-3 rounded-full text-sm font-semibold bg-ink text-cream hover:bg-[#2c2c2a] transition">
+            Explore Selected Work ↓
+          </a>
+          <a href="mailto:fosera@ncf.edu.ph" class="px-6 py-3 rounded-full text-sm font-semibold border border-[#E6E4DD] hover:border-ink transition">
+            fosera@ncf.edu.ph
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column Stacked Bento Cards -->
+      <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-5">
+        <!-- Profile / Focus Card -->
+        <div class="bento-card rounded-3xl p-6 bg-[#141413] text-cream border-ink flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">Current Focus</span>
+            <span class="text-lg">✦</span>
           </div>
-          <div class="glass-card p-5 rounded-2xl">
-            <span class="font-mono text-xs text-indigo-400">Continuous Learning</span>
-            <h3 class="font-semibold text-white text-base mt-1">Performance, Accessibility & Clean Code</h3>
-            <p class="text-sm text-zinc-400 mt-1">Focused on web accessibility standards, smooth micro-interactions, and scalable component architecture.</p>
+          <div class="my-4">
+            <p class="font-serif italic text-2xl text-[#f7b29d]">Full-Stack Web & Design Systems</p>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              Building scalable Next.js applications, REST APIs, and responsive user interfaces.
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400 pt-3 border-t border-white/10">
+            <span>NCF • Naga City</span>
+            <span class="text-emerald-400">● Online</span>
           </div>
         </div>
+
+        <!-- Quick Metrics Card -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">At a Glance</span>
+          <div class="grid grid-cols-2 gap-4 my-3">
+            <div>
+              <p class="text-3xl font-extrabold text-ink">12+</p>
+              <p class="text-xs text-muted mt-0.5">Projects Shipped</p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-[#D95D39]">UI/UX</p>
+              <p class="text-xs text-muted mt-0.5">Design-First Code</p>
+            </div>
+          </div>
+          <p class="text-xs text-muted">Focused on speed, clean typography, and maintainable architecture.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK WITH FILTER -->
+    <section id="work" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[#D95D39] mb-1">01 / Portfolio</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Selected Projects</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button onclick="filterProjects('all', this)" class="pill-btn active px-4 py-1.5 rounded-full text-xs font-semibold border border-[#E6E4DD]">All</button>
+          <button onclick="filterProjects('web', this)" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-[#E6E4DD] bg-white">Web App</button>
+          <button onclick="filterProjects('ui', this)" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-[#E6E4DD] bg-white">UI / Design</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- EXPERTISE / TECH STACK -->
+    <section id="stack" class="space-y-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-[#D95D39] mb-1">02 / Capabilities</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Skills & Technologies</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="bento-card rounded-3xl p-7">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E6E4DD] mb-4">Frontend</span>
+          <h3 class="text-lg font-bold mb-2">Interface Engineering</h3>
+          <p class="text-sm text-muted mb-5 leading-relaxed">Responsive layouts, interactive components, and accessible modern web standards.</p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">HTML5 & CSS3</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">React / Next.js</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-7">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E6E4DD] mb-4">Backend</span>
+          <h3 class="text-lg font-bold mb-2">Server & Databases</h3>
+          <p class="text-sm text-muted mb-5 leading-relaxed">Structuring reliable data models, authentication flows, and clean API endpoints.</p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">Node.js</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">Express</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">MongoDB</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-7">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E6E4DD] mb-4">Design & Tools</span>
+          <h3 class="text-lg font-bold mb-2">Product Workflow</h3>
+          <p class="text-sm text-muted mb-5 leading-relaxed">Wireframing, prototyping, version control, and continuous cloud deployment.</p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">Figma</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">UI/UX Systems</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">Git & GitHub</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-[#E6E4DD]">Vercel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT STORY -->
+    <section id="about" class="bento-card rounded-3xl p-8 sm:p-12 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-[#D95D39] mb-2">03 / About Me</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Bridging visual design and <span class="font-serif italic font-normal">clean engineering.</span>
+        </h2>
+      </div>
+      <div class="md:col-span-7 space-y-4 text-muted text-sm sm:text-base leading-relaxed">
+        <p>
+          Hi! I'm <strong class="text-ink">Franzen Osera</strong>, a developer based in Naga City, Philippines. I enjoy building digital products where typography, layout structure, and performance work seamlessly together.
+        </p>
+        <p>
+          Whether designing wireframes in Figma or shipping full-stack web apps with React and Node.js, I focus on writing maintainable code and solving real user problems with simplicity.
+        </p>
       </div>
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-20 border-t border-white/[0.07]">
-      <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto">
-        <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">04 / Contact</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Let's build something together.</h2>
-        <p class="text-zinc-400 text-sm sm:text-base max-w-lg mx-auto mb-8">
-          May project idea ka ba, internship/job opportunity, o gusto mong makipag-collaborate? Mag-send lang ng message!
-        </p>
+    <section id="contact" class="bento-card rounded-3xl p-8 sm:p-12 bg-[#141413] text-cream border-ink">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-3">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#f7b29d]">04 / Contact</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Have an idea? Let’s <span class="font-serif italic font-normal text-[#f7b29d]">build it.</span>
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base max-w-md">
+            Available for freelance projects, collaborations, and developer roles. Reach out directly via email or social links.
+          </p>
+        </div>
 
-        <div class="flex flex-wrap justify-center gap-4">
-          <!-- PALITAN ANG EMAIL AT LINKS MO DITO -->
-          <a href="mailto:lysanderdeasis@example.com" class="px-6 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-zinc-950 transition">
-            Send an Email
-          </a>
-          <a href="https://github.com/" target="_blank" rel="noreferrer" class="px-6 py-3 rounded-xl font-semibold text-sm glass-card text-white">
-            GitHub Profile
-          </a>
-          <a href="https://linkedin.com/" target="_blank" rel="noreferrer" class="px-6 py-3 rounded-xl font-semibold text-sm glass-card text-white">
-            LinkedIn
-          </a>
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <button onclick="copyEmail()" id="emailBtn" class="w-full py-3.5 px-5 rounded-2xl bg-[#D95D39] hover:bg-[#c24d2b] text-white font-semibold text-sm flex items-center justify-between transition">
+            <span>fosera@ncf.edu.ph</span>
+            <span class="font-mono text-xs bg-black/20 px-2.5 py-1 rounded-lg" id="copyLabel">Copy Email</span>
+          </button>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="py-3 px-4 rounded-2xl border border-white/15 hover:border-white text-center text-sm font-semibold transition">
+              GitHub ↗
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noreferrer" class="py-3 px-4 rounded-2xl border border-white/15 hover:border-white text-center text-sm font-semibold transition">
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="border-t border-white/[0.07] py-8 text-center text-xs text-zinc-500 font-mono">
-    © <span id="year"></span> Lysander De Asis. Built with HTML, Tailwind CSS & JavaScript.
+  <footer class="border-t border-[#E6E4DD] py-8 text-center text-xs text-muted font-mono">
+    © <span id="year"></span> Franzen Osera • Crafted in Naga City, Philippines
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // DITO MO ILALAGAY ANG MGA TOTOONG PROJECTS MO
+    // EDITABLE PROJECTS LIST
     const PROJECTS = [
       {
-        title: "Personal Portfolio v2",
-        description: "Modern dark-mode developer portfolio featuring glassmorphism UI, responsive grid layout, and interactive components.",
-        tags: ["HTML", "Tailwind CSS", "JavaScript"],
-        liveUrl: "https://lysanderdeasis1.vercel.app/",
-        repoUrl: "https://github.com/"
-      },
-      {
-        title: "Task & Productivity Dashboard",
-        description: "Clean task manager with status filtering, priority badges, and local storage persistence for daily workflow tracking.",
-        tags: ["JavaScript", "CSS Grid", "LocalStorage"],
+        title: "Student Portal & Academic Tracker",
+        category: "web",
+        badge: "Web App",
+        accent: "bg-[#D95D39]/15 text-[#D95D39]",
+        description: "Full-stack course planner and grade calculator built with clean dashboard cards and responsive tables.",
+        tags: ["Next.js", "TypeScript", "Tailwind"],
         liveUrl: "#",
         repoUrl: "https://github.com/"
       },
       {
-        title: "E-Commerce Product Showcase",
-        description: "Responsive storefront UI with dynamic category filters, interactive cart drawer, and mobile-first product cards.",
-        tags: ["React", "Tailwind CSS", "UI/UX"],
+        title: "Local Cafe Ordering & Menu UI",
+        category: "ui",
+        badge: "UI / Design",
+        accent: "bg-[#2E6F40]/15 text-[#2E6F40]",
+        description: "Mobile-first digital menu and cart experience designed in Figma and implemented with smooth micro-interactions.",
+        tags: ["Figma", "React", "CSS"],
+        liveUrl: "#",
+        repoUrl: "https://github.com/"
+      },
+      {
+        title: "Personal Portfolio v2",
+        category: "web",
+        badge: "Web App",
+        accent: "bg-amber-500/15 text-amber-800",
+        description: "Editorial bento-grid portfolio showcasing web development projects, filterable work gallery, and responsive typography.",
+        tags: ["HTML5", "Tailwind CSS", "JavaScript"],
         liveUrl: "#",
         repoUrl: "https://github.com/"
       }
     ];
 
-    const grid = document.getElementById('projectsGrid');
-    grid.innerHTML = PROJECTS.map(p => `
-      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="h-36 rounded-xl mb-5 bg-gradient-to-br from-sky-500/20 via-indigo-500/15 to-zinc-900 border border-white/10 flex items-center justify-center">
-            <span class="font-mono text-xs text-sky-300/90 px-3 py-1 rounded-full bg-black/40 border border-white/10">${p.tags[0]}</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">${p.title}</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">${p.description}</p>
-        </div>
-        <div>
-          <div class="flex flex-wrap gap-1.5 mb-5">
-            ${p.tags.map(t => `<span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 text-zinc-300">${t}</span>`).join('')}
-          </div>
-          <div class="flex items-center gap-4 text-xs font-semibold">
-            <a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="text-sky-400 hover:text-sky-300">Live Demo →</a>
-            <a href="${p.repoUrl}" target="_blank" rel="noreferrer" class="text-zinc-400 hover:text-white">Source Code</a>
-          </div>
-        </div>
-      </article>
-    `).join('');
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
 
-    function copyProfileCode() {
-      const text = document.getElementById('profileCode').innerText;
-      navigator.clipboard.writeText(text);
-      const btn = document.getElementById('copyBtn');
-      btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = 'Copy', 1800);
+      grid.innerHTML = filtered.map((p, index) => `
+        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full ${p.accent}">${p.badge}</span>
+              <span class="font-mono text-xs text-muted">0${index + 1}</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink mb-2">${p.title}</h3>
+            <p class="text-sm text-muted leading-relaxed mb-5">${p.description}</p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5 pt-4 border-t border-[#E6E4DD]">
+              ${p.tags.map(t => `<span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#E6E4DD] text-ink">${t}</span>`).join('')}
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold">
+              <a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="text-[#D95D39] hover:underline">Live Preview →</a>
+              <a href="${p.repoUrl}" target="_blank" rel="noreferrer" class="text-muted hover:text-ink">GitHub Repo</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
     }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(category);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('fosera@ncf.edu.ph');
+      const label = document.getElementById('copyLabel');
+      label.textContent = 'Copied!';
+      setTimeout(() => label.textContent = 'Copy Email', 1800);
+    }
+
+    renderProjects();
   </script>
 </body>
 </html>

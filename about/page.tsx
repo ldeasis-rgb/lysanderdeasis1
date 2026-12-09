@@ -1,14 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const skills = [
-  "JavaScript / TypeScript",
+  "HTML5 & CSS3",
+  "JavaScript (ES6+) / TypeScript",
   "React & Next.js",
   "Tailwind CSS",
   "Node.js & Express",
-  "MySQL / Oracle",
+  "MongoDB / PostgreSQL",
   "Git & GitHub",
-  "REST APIs & GraphQL",
-  "Shadcn UI",
+  "UI/UX Design & Figma",
 ];
 
 export default function About() {
@@ -17,7 +17,7 @@ export default function About() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">About Me</h1>
         <p className="text-muted-foreground mt-1">
-          A bit about my background, passion, and technical skillset.
+          Get to know more about my journey, work ethic, and technical expertise.
         </p>
       </div>
 
@@ -27,13 +27,13 @@ export default function About() {
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            Hello! I am Lysander De Asis a passionate developer with a strong focus on building modern, 
-            responsive, and user-friendly web applications. I love solving complex problems 
-            and learning new technologies to continuously improve my craft.
+            Hi! I&apos;m Franzen Osera, a dedicated web developer with a keen eye for clean design 
+            and seamless user experiences. I enjoy turning creative ideas into functional, 
+            fast, and accessible digital products.
           </p>
           <p>
-            My goal is to create efficient and scalable software solutions while collaborating 
-            with other talented people in the tech industry.
+            Whether working on front-end interfaces or back-end architecture, I strive to write 
+            maintainable code and continuously adapt to modern web development standards.
           </p>
         </CardContent>
       </Card>
