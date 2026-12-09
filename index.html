@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lysander De Asis | Frontend Engineer & UI Architect</title>
+  <title>Lysander De Asis | Full-Stack Web Developer & UI Builder</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            void: '#090D16',
-            panel: '#101624',
-            stroke: '#1E293B',
-            cobalt: '#3B82F6',
-            violetGlow: '#8B5CF6',
-            ice: '#F1F5F9',
-            slateText: '#94A3B8',
+            charcoal: '#0F0E0D',
+            cardDark: '#171614',
+            borderWarm: '#292623',
+            copper: '#F97316',
+            amberSoft: '#FBBF24',
+            ivory: '#F5F4F0',
+            stoneMuted: '#A19E98',
           }
         }
       }
@@ -32,56 +32,383 @@
   </script>
   <style>
     body {
-      background-color: #090D16;
-      color: #F1F5F9;
+      background-color: #0F0E0D;
+      color: #F5F4F0;
       overflow-x: hidden;
     }
-    .tech-panel {
-      background: linear-gradient(180deg, rgba(16, 22, 36, 0.9) 0%, rgba(12, 17, 29, 0.95) 100%);
-      border: 1px solid #1E293B;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .warm-card {
+      background: linear-gradient(145deg, #191816 0%, #131210 100%);
+      border: 1px solid #292623;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .tech-panel:hover {
-      transform: translateY(-3px);
-      border-color: #3B82F6;
-      box-shadow: 0 14px 30px -12px rgba(59, 130, 246, 0.25);
+    .warm-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(249, 115, 22, 0.2);
     }
-    .filter-pill.active {
-      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
-      color: #FFFFFF;
-      border-color: transparent;
+    .tab-filter.active {
+      background-color: #F97316;
+      color: #0F0E0D;
+      border-color: #F97316;
+      font-weight: 700;
     }
-    .hero-glow {
-      background: radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.16), transparent 45%),
-                  radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.12), transparent 40%);
+    .ambient-spot {
+      background: radial-gradient(circle at 80% 15%, rgba(249, 115, 22, 0.14), transparent 42%),
+                  radial-gradient(circle at 15% 70%, rgba(251, 191, 36, 0.08), transparent 45%);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cobalt selection:text-white">
+<body class="font-sans antialiased selection:bg-copper selection:text-charcoal">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-50 bg-void/80 backdrop-blur-xl border-b border-stroke">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-charcoal/85 backdrop-blur-xl border-b border-borderWarm">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-2.5 font-display font-bold text-base tracking-tight text-ice">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cobalt to-violetGlow flex items-center justify-center text-white font-mono text-xs font-bold">LD</span>
-        <span>Lysander De Asis</span>
+      <a href="#home" class="flex items-center gap-3 font-display font-bold text-lg tracking-tight text-ivory">
+        <span class="w-8 h-8 rounded-full bg-copper text-charcoal flex items-center justify-center font-mono text-xs font-bold">LD</span>
+        <span>Lysander<span class="text-copper">.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateText">
-        <a href="#about" class="hover:text-ice transition">About</a>
-        <a href="#work" class="hover:text-ice transition">Projects</a>
-        <a href="#stack" class="hover:text-ice transition">Tech Stack</a>
-        <a href="#contact" class="hover:text-ice transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stoneMuted">
+        <a href="#home" class="hover:text-ivory transition">Home</a>
+        <a href="#projects" class="hover:text-ivory transition">Projects</a>
+        <a href="#skills" class="hover:text-ivory transition">Skills</a>
+        <a href="#about" class="hover:text-ivory transition">About</a>
       </nav>
 
-      <a href="#contact" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cobalt hover:bg-blue-500 text-white transition shadow-md shadow-cobalt/25">
-        Hire / Connect
+      <a href="#contact" class="px-4 py-2 rounded-full text-xs font-display font-bold bg-ivory text-charcoal hover:bg-copper hover:text-charcoal transition">
+        Let's Connect
       </a>
     </div>
   </header>
 
-  <main id="home" class="hero-glow">
+  <main id="home" class="ambient-spot">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
       <!-- HERO SECTION -->
-      <section class="py
+      <section class="py-20 md:py-28 border-b border-borderWarm">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cardDark border border-borderWarm text-xs font-mono text-amberSoft">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              OPEN FOR INTERNSHIPS & WEB PROJECTS • NAGA CITY
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.05] text-ivory">
+              Designing & building <span class="text-copper">fast, scalable</span> web experiences.
+            </h1>
+
+            <p class="text-stoneMuted text-base sm:text-lg max-w-xl leading-relaxed">
+              Hi, I’m <strong class="text-ivory font-semibold">Lysander De Asis</strong> — a Full-Stack Web Developer & UI Builder crafting responsive interfaces, clean APIs, and database-driven applications.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#projects" class="px-6 py-3.5 rounded-full font-display font-bold text-sm bg-copper text-charcoal hover:bg-orange-400 transition shadow-lg shadow-copper/20">
+                View Featured Work ↓
+              </a>
+              <a href="#contact" class="px-6 py-3.5 rounded-full font-display font-semibold text-sm border border-borderWarm bg-cardDark hover:border-ivory text-ivory transition">
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Developer Card -->
+          <div class="lg:col-span-5">
+            <div class="warm-card rounded-3xl p-7 space-y-6">
+              <div class="flex items-center justify-between border-b border-borderWarm pb-4">
+                <div>
+                  <p class="font-mono text-xs text-stoneMuted">DEVELOPER DOSSIER</p>
+                  <h2 class="font-display font-bold text-xl text-ivory mt-0.5">Lysander De Asis</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-copper/15 text-copper border border-copper/30">
+                  Full-Stack
+                </span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between py-1.5 border-b border-borderWarm/60">
+                  <span class="text-stoneMuted font-mono text-xs">Specialization</span>
+                  <span class="text-ivory font-medium">React, Next.js & SQL Systems</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-borderWarm/60">
+                  <span class="text-stoneMuted font-mono text-xs">Institution</span>
+                  <span class="text-ivory font-medium">Naga College Foundation</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-borderWarm/60">
+                  <span class="text-stoneMuted font-mono text-xs">Location</span>
+                  <span class="text-ivory font-medium">Naga City, Camarines Sur</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5">
+                  <span class="text-stoneMuted font-mono text-xs">Email</span>
+                  <span class="text-copper font-mono text-xs">ldeasis@ncf.edu.ph</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-1">
+                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderWarm text-center">
+                  <p class="font-display font-extrabold text-xl text-copper">15+</p>
+                  <p class="text-[11px] text-stoneMuted mt-0.5">Web Builds</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderWarm text-center">
+                  <p class="font-display font-extrabold text-xl text-amberSoft">UI/UX</p>
+                  <p class="text-[11px] text-stoneMuted mt-0.5">Modern Design</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderWarm text-center">
+                  <p class="font-display font-extrabold text-xl text-ivory">100%</p>
+                  <p class="text-[11px] text-stoneMuted mt-0.5">Responsive</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PROJECTS -->
+      <section id="projects" class="py-20 border-b border-borderWarm space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs text-copper uppercase tracking-widest mb-2">01 / Selected Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">Featured Projects</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterProjects('all', this)" class="tab-filter active px-4 py-1.5 rounded-full text-xs font-mono border border-borderWarm transition">All</button>
+            <button onclick="filterProjects('fullstack', this)" class="tab-filter px-4 py-1.5 rounded-full text-xs font-mono border border-borderWarm bg-cardDark text-stoneMuted transition">Full-Stack</button>
+            <button onclick="filterProjects('frontend', this)" class="tab-filter px-4 py-1.5 rounded-full text-xs font-mono border border-borderWarm bg-cardDark text-stoneMuted transition">Frontend UI</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="grid md:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- SKILLS & CAPABILITIES -->
+      <section id="skills" class="py-20 border-b border-borderWarm space-y-10">
+        <div>
+          <p class="font-mono text-xs text-copper uppercase tracking-widest mb-2">02 / Technical Arsenal</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">Skills & Technologies</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="warm-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-copper">01 // FRONTEND</span>
+            <h3 class="font-display font-bold text-lg text-ivory">Client Architecture</h3>
+            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
+              <li>• React & Next.js</li>
+              <li>• TypeScript / ES6+</li>
+              <li>• Tailwind CSS</li>
+              <li>• Shadcn UI</li>
+            </ul>
+          </div>
+
+          <div class="warm-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-amberSoft">02 // BACKEND</span>
+            <h3 class="font-display font-bold text-lg text-ivory">APIs & Server</h3>
+            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
+              <li>• Node.js & Express</li>
+              <li>• REST APIs & GraphQL</li>
+              <li>• Auth & Validation</li>
+              <li>• Server Actions</li>
+            </ul>
+          </div>
+
+          <div class="warm-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-copper">03 // DATABASES</span>
+            <h3 class="font-display font-bold text-lg text-ivory">Data Management</h3>
+            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
+              <li>• MySQL</li>
+              <li>• Oracle Database</li>
+              <li>• Relational Modeling</li>
+              <li>• Query Optimization</li>
+            </ul>
+          </div>
+
+          <div class="warm-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-amberSoft">04 // WORKFLOW</span>
+            <h3 class="font-display font-bold text-lg text-ivory">Tools & Deployment</h3>
+            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
+              <li>• Git & GitHub</li>
+              <li>• Vercel CI/CD</li>
+              <li>• Figma Prototyping</li>
+              <li>• Postman & VS Code</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="py-20 border-b border-borderWarm">
+        <div class="grid md:grid-cols-12 gap-10 items-start">
+          <div class="md:col-span-4">
+            <p class="font-mono text-xs text-copper uppercase tracking-widest mb-2">03 / Background</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">About Lysander</h2>
+          </div>
+
+          <div class="md:col-span-8 space-y-5 text-stoneMuted text-base leading-relaxed">
+            <p>
+              Hello! I’m <strong class="text-ivory">Lysander De Asis</strong>, a passionate developer based in Naga City, Philippines. I specialize in building modern, responsive, and user-friendly web applications—combining thoughtful front-end design with structured back-end systems.
+            </p>
+            <p>
+              Whether designing component libraries or integrating relational databases like MySQL and Oracle, I enjoy solving complex problems and collaborating with teams to ship reliable digital products.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="py-20">
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="font-mono text-xs text-copper uppercase tracking-widest">04 / Contact</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">
+              Let’s build something meaningful.
+            </h2>
+            <p class="text-stoneMuted text-sm sm:text-base leading-relaxed">
+              Have a project idea, collaboration opportunity, or question? Send a message or copy my email below.
+            </p>
+
+            <div class="space-y-3 pt-2 font-mono text-xs">
+              <div class="warm-card p-4 rounded-2xl flex items-center justify-between">
+                <div>
+                  <p class="text-stoneMuted">EMAIL ADDRESS</p>
+                  <p class="text-ivory text-sm mt-0.5">ldeasis@ncf.edu.ph</p>
+                </div>
+                <button onclick="copyEmail()" id="copyEmailBtn" class="px-3.5 py-1.5 rounded-full bg-copper/15 text-copper border border-copper/30 hover:bg-copper hover:text-charcoal font-bold transition">
+                  Copy
+                </button>
+              </div>
+
+              <div class="warm-card p-4 rounded-2xl">
+                <p class="text-stoneMuted">BASED IN</p>
+                <p class="text-ivory text-sm mt-0.5">Naga City, Camarines Sur, Philippines</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form onsubmit="handleFormSubmit(event)" class="warm-card p-6 sm:p-8 rounded-3xl space-y-4">
+              <h3 class="font-display font-bold text-xl text-ivory">Send a Direct Message</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-xs text-stoneMuted mb-1.5">YOUR NAME</label>
+                  <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs text-stoneMuted mb-1.5">YOUR EMAIL</label>
+                  <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-stoneMuted mb-1.5">SUBJECT</label>
+                <input type="text" required placeholder="Project Inquiry / Collaboration" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-stoneMuted mb-1.5">MESSAGE</label>
+                <textarea rows="4" required placeholder="Tell me about your project..." class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper"></textarea>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <button type="submit" class="px-6 py-3 rounded-full font-display font-bold text-sm bg-copper text-charcoal hover:bg-orange-400 transition">
+                  Send Message →
+                </button>
+                <span id="statusMsg" class="font-mono text-xs text-emerald-400 hidden">Message sent! Thank you.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-borderWarm py-8 text-center font-mono text-xs text-stoneMuted">
+    © <span id="year"></span> Lysander De Asis • Built in Naga City, Philippines
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const PROJECTS = [
+      {
+        title: "Enterprise Inventory & POS Web App",
+        category: "fullstack",
+        badge: "Full-Stack",
+        description: "Real-time stock monitoring, supplier tracking, and sales analytics dashboard backed by relational SQL tables.",
+        tech: ["Next.js", "Node.js", "MySQL", "Tailwind"],
+        liveUrl: "#",
+        repoUrl: "https://github.com/"
+      },
+      {
+        title: "Academic Records & Scheduling Portal",
+        category: "fullstack",
+        badge: "Full-Stack",
+        description: "Student enrollment lookup, class timetable generator, and grade management interface using Oracle and REST APIs.",
+        tech: ["React", "Express", "Oracle", "REST API"],
+        liveUrl: "#",
+        repoUrl: "https://github.com/"
+      },
+      {
+        title: "Developer Portfolio & UI Showcase",
+        category: "frontend",
+        badge: "Frontend UI",
+        description: "Warm obsidian and sunset copper personal portfolio featuring interactive project filtering and responsive layouts.",
+        tech: ["HTML5", "Tailwind CSS", "JavaScript"],
+        liveUrl: "#",
+        repoUrl: "https://github.com/"
+      }
+    ];
+
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map((p, i) => `
+        <article class="warm-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-copper/15 text-copper border border-copper/30">${p.badge}</span>
+              <span class="font-mono text-xs text-stoneMuted">0${i + 1}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ivory mb-2">${p.title}</h3>
+            <p class="text-sm text-stoneMuted leading-relaxed mb-5">${p.description}</p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5 pt-4 border-t border-borderWarm">
+              ${p.tech.map(t => `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-charcoal border border-borderWarm text-ivory">${t}</span>`).join('')}
+            </div>
+            <div class="flex items-center justify-between font-mono text-xs">
+              <a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="text-copper hover:underline">Live Demo ↗</a>
+              <a href="${p.repoUrl}" target="_blank" rel="noreferrer" class="text-stoneMuted hover:text-ivory">Source Code</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.tab-filter').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('bg-cardDark', 'text-stoneMuted');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('bg-cardDark', 'text-stoneMuted');
+      renderProjects(category);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('ldeasis@ncf.edu.ph');
+      const btn = document.getElementById('copyEmailBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1800);
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('statusMsg');
+      status.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => status.classList.add('hidden'), 3000);
+    }
+
+    renderProjects();
+  </script>
+</body>
+</html>
