@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eissen Dela Riva | Full-Stack Developer & Systems Builder</title>
+  <title>Lysander De Asis | Frontend Engineer & UI Architect</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
-            sans: ['DM Sans', 'sans-serif'],
-            mono: ['Fira Code', 'monospace'],
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            pine: '#0B1311',
-            pineCard: '#111C19',
-            pineBorder: '#1E2F2A',
-            mint: '#34D399',
-            amberGold: '#FBBF24',
-            sand: '#ECEBE6',
-            mist: '#94A39E',
+            void: '#090D16',
+            panel: '#101624',
+            stroke: '#1E293B',
+            cobalt: '#3B82F6',
+            violetGlow: '#8B5CF6',
+            ice: '#F1F5F9',
+            slateText: '#94A3B8',
           }
         }
       }
@@ -32,300 +32,56 @@
   </script>
   <style>
     body {
-      background-color: #0B1311;
-      color: #ECEBE6;
+      background-color: #090D16;
+      color: #F1F5F9;
       overflow-x: hidden;
     }
-    .arch-card {
-      background-color: #111C19;
-      border: 1px solid #1E2F2A;
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    .tech-panel {
+      background: linear-gradient(180deg, rgba(16, 22, 36, 0.9) 0%, rgba(12, 17, 29, 0.95) 100%);
+      border: 1px solid #1E293B;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .arch-card:hover {
-      border-color: #34D399;
-      background-color: #14221E;
-      transform: translateY(-2px);
+    .tech-panel:hover {
+      transform: translateY(-3px);
+      border-color: #3B82F6;
+      box-shadow: 0 14px 30px -12px rgba(59, 130, 246, 0.25);
     }
-    .tab-btn.active {
-      background-color: #34D399;
-      color: #0B1311;
-      border-color: #34D399;
+    .filter-pill.active {
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      color: #FFFFFF;
+      border-color: transparent;
     }
-    .subtle-pattern {
-      background-image: radial-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
+    .hero-glow {
+      background: radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.16), transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.12), transparent 40%);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-mint selection:text-pine">
+<body class="font-sans antialiased selection:bg-cobalt selection:text-white">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-50 bg-pine/85 backdrop-blur-lg border-b border-pineBorder">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-void/80 backdrop-blur-xl border-b border-stroke">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 font-display font-bold text-base tracking-tight text-sand">
-        <span class="px-2 py-0.5 rounded bg-mint/15 border border-mint/40 text-mint font-mono text-xs">EDR</span>
-        <span>Eissen Dela Riva</span>
+      <a href="#home" class="flex items-center gap-2.5 font-display font-bold text-base tracking-tight text-ice">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cobalt to-violetGlow flex items-center justify-center text-white font-mono text-xs font-bold">LD</span>
+        <span>Lysander De Asis</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
-        <a href="#about" class="hover:text-mint transition">About</a>
-        <a href="#projects" class="hover:text-mint transition">Projects</a>
-        <a href="#skills" class="hover:text-mint transition">Stack</a>
-        <a href="#contact" class="hover:text-mint transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateText">
+        <a href="#about" class="hover:text-ice transition">About</a>
+        <a href="#work" class="hover:text-ice transition">Projects</a>
+        <a href="#stack" class="hover:text-ice transition">Tech Stack</a>
+        <a href="#contact" class="hover:text-ice transition">Contact</a>
       </nav>
 
-      <a href="#contact" class="px-4 py-2 rounded-lg text-xs font-display font-semibold bg-mint hover:bg-emerald-300 text-pine transition">
-        Start a Project
+      <a href="#contact" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cobalt hover:bg-blue-500 text-white transition shadow-md shadow-cobalt/25">
+        Hire / Connect
       </a>
     </div>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8">
+  <main id="home" class="hero-glow">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
-    <!-- HERO SECTION: Architectural Split -->
-    <section class="relative py-20 md:py-28 border-b border-pineBorder subtle-pattern">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-pineCard border border-pineBorder text-xs font-mono text-mint">
-            <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
-            SOFTWARE DEVELOPER • NAGA CITY, PHILIPPINES
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-sand">
-            Engineering reliable <span class="text-mint">web platforms</span> & clean user interfaces.
-          </h1>
-
-          <p class="text-mist text-base sm:text-lg max-w-xl leading-relaxed">
-            Hi, I’m <strong class="text-sand font-semibold">Eissen Dela Riva</strong>. I build structured web applications, responsive dashboards, and database-driven tools designed for speed and everyday usability.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projects" class="px-6 py-3 rounded-lg font-display font-semibold text-sm bg-mint text-pine hover:bg-emerald-300 transition">
-              View Selected Builds
-            </a>
-            <a href="#contact" class="px-6 py-3 rounded-lg font-display font-semibold text-sm border border-pineBorder bg-pineCard hover:border-mint text-sand transition">
-              Contact Me
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Spec Sheet Card -->
-        <div class="lg:col-span-5">
-          <div class="arch-card rounded-2xl p-6 sm:p-7 space-y-5">
-            <div class="flex items-center justify-between border-b border-pineBorder pb-4">
-              <div>
-                <p class="font-mono text-xs text-mist">PROFILE SPEC // 2026</p>
-                <h2 class="font-display font-bold text-lg text-sand mt-0.5">Eissen Dela Riva</h2>
-              </div>
-              <span class="px-2.5 py-1 rounded text-xs font-mono bg-amberGold/15 text-amberGold border border-amberGold/30">
-                Open to Work
-              </span>
-            </div>
-
-            <div class="space-y-3 text-sm">
-              <div class="flex justify-between py-1.5 border-b border-pineBorder/60">
-                <span class="text-mist font-mono text-xs">Primary Role</span>
-                <span class="text-sand font-medium">Full-Stack Web Developer</span>
-              </div>
-              <div class="flex justify-between py-1.5 border-b border-pineBorder/60">
-                <span class="text-mist font-mono text-xs">Core Stack</span>
-                <span class="text-sand font-medium">React, Next.js, Node, SQL</span>
-              </div>
-              <div class="flex justify-between py-1.5 border-b border-pineBorder/60">
-                <span class="text-mist font-mono text-xs">Location</span>
-                <span class="text-sand font-medium">Naga City, Camarines Sur</span>
-              </div>
-              <div class="flex justify-between py-1.5">
-                <span class="text-mist font-mono text-xs">Email</span>
-                <span class="text-mint font-mono text-xs">edelari...@ncf.edu.ph</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-3 pt-2">
-              <div class="p-3 rounded-xl bg-pine border border-pineBorder text-center">
-                <p class="font-display font-bold text-xl text-mint">15+</p>
-                <p class="text-[11px] text-mist mt-0.5">Repositories</p>
-              </div>
-              <div class="p-3 rounded-xl bg-pine border border-pineBorder text-center">
-                <p class="font-display font-bold text-xl text-amberGold">Full</p>
-                <p class="text-[11px] text-mist mt-0.5">Stack Ready</p>
-              </div>
-              <div class="p-3 rounded-xl bg-pine border border-pineBorder text-center">
-                <p class="font-display font-bold text-xl text-sand">99%</p>
-                <p class="text-[11px] text-mist mt-0.5">Clean UI</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-20 border-b border-pineBorder">
-      <div class="grid md:grid-cols-12 gap-10 items-start">
-        <div class="md:col-span-4">
-          <p class="font-mono text-xs text-mint uppercase tracking-widest mb-2">01 // Background</p>
-          <h2 class="font-display text-3xl font-bold text-sand">About Eissen</h2>
-        </div>
-
-        <div class="md:col-span-8 space-y-5 text-mist text-base leading-relaxed">
-          <p>
-            I am <strong class="text-sand">Eissen Dela Riva</strong>, an IT student and software developer based in Naga City, Philippines. I focus on turning practical ideas into dependable web systems—from intuitive front-end interfaces to structured relational databases.
-          </p>
-          <p>
-            My development approach prioritizes clean architecture, readable code, and responsive design so every application works smoothly across desktop and mobile devices.
-          </p>
-
-          <div class="grid sm:grid-cols-2 gap-4 pt-3">
-            <div class="arch-card p-5 rounded-xl">
-              <p class="font-mono text-xs text-mint mb-1">SYSTEMS THINKING</p>
-              <h3 class="font-display font-bold text-sand text-base">End-to-End Web Development</h3>
-              <p class="text-sm text-mist mt-1.5">Designing normalized databases, REST APIs, and responsive client interfaces that stay maintainable as projects grow.</p>
-            </div>
-            <div class="arch-card p-5 rounded-xl">
-              <p class="font-mono text-xs text-amberGold mb-1">USER-FIRST DESIGN</p>
-              <h3 class="font-display font-bold text-sand text-base">Fast & Accessible Interfaces</h3>
-              <p class="text-sm text-mist mt-1.5">Crafting uncluttered layouts with clear visual hierarchy, fast load times, and consistent component styling.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED PROJECTS -->
-    <section id="projects" class="py-20 border-b border-pineBorder space-y-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs text-mint uppercase tracking-widest mb-2">02 // Featured Builds</p>
-          <h2 class="font-display text-3xl font-bold text-sand">Selected Projects</h2>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterWork('all', this)" class="tab-btn active px-4 py-1.5 rounded-lg text-xs font-mono border border-pineBorder transition">All (3)</button>
-          <button onclick="filterWork('fullstack', this)" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-mono border border-pineBorder bg-pineCard text-mist transition">Full-Stack</button>
-          <button onclick="filterWork('frontend', this)" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-mono border border-pineBorder bg-pineCard text-mist transition">Frontend</button>
-        </div>
-      </div>
-
-      <div id="workGrid" class="grid md:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- TECHNICAL STACK -->
-    <section id="skills" class="py-20 border-b border-pineBorder space-y-10">
-      <div>
-        <p class="font-mono text-xs text-mint uppercase tracking-widest mb-2">03 // Capabilities</p>
-        <h2 class="font-display text-3xl font-bold text-sand">Technical Stack</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="arch-card p-6 rounded-xl space-y-3">
-          <span class="font-mono text-xs text-mint">01. FRONTEND</span>
-          <h3 class="font-display font-bold text-lg text-sand">Client UI</h3>
-          <ul class="space-y-1.5 text-sm text-mist font-mono">
-            <li>• HTML5 & Modern CSS</li>
-            <li>• JavaScript / TypeScript</li>
-            <li>• React & Next.js</li>
-            <li>• Tailwind CSS</li>
-          </ul>
-        </div>
-
-        <div class="arch-card p-6 rounded-xl space-y-3">
-          <span class="font-mono text-xs text-amberGold">02. BACKEND</span>
-          <h3 class="font-display font-bold text-lg text-sand">Server Logic</h3>
-          <ul class="space-y-1.5 text-sm text-mist font-mono">
-            <li>• Node.js & Express</li>
-            <li>• RESTful APIs</li>
-            <li>• Auth & Middleware</li>
-            <li>• PHP / Laravel Basics</li>
-          </ul>
-        </div>
-
-        <div class="arch-card p-6 rounded-xl space-y-3">
-          <span class="font-mono text-xs text-mint">03. DATABASE</span>
-          <h3 class="font-display font-bold text-lg text-sand">Data Storage</h3>
-          <ul class="space-y-1.5 text-sm text-mist font-mono">
-            <li>• MySQL & PostgreSQL</li>
-            <li>• MongoDB</li>
-            <li>• Prisma / Supabase</li>
-            <li>• Schema Modeling</li>
-          </ul>
-        </div>
-
-        <div class="arch-card p-6 rounded-xl space-y-3">
-          <span class="font-mono text-xs text-amberGold">04. WORKFLOW</span>
-          <h3 class="font-display font-bold text-lg text-sand">Dev Tools</h3>
-          <ul class="space-y-1.5 text-sm text-mist font-mono">
-            <li>• Git & GitHub</li>
-            <li>• Vercel Deployment</li>
-            <li>• Figma Wireframing</li>
-            <li>• VS Code & Postman</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-20">
-      <div class="grid lg:grid-cols-12 gap-10">
-        <div class="lg:col-span-5 space-y-5">
-          <p class="font-mono text-xs text-mint uppercase tracking-widest">04 // Get In Touch</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-sand">
-            Let’s collaborate on your next project.
-          </h2>
-          <p class="text-mist text-sm sm:text-base leading-relaxed">
-            Available for web development projects, capstone/system collaborations, and internship opportunities in Naga City or remote setups.
-          </p>
-
-          <div class="space-y-3 pt-2 font-mono text-xs">
-            <div class="arch-card p-4 rounded-xl flex items-center justify-between">
-              <div>
-                <p class="text-mist">EMAIL ADDRESS</p>
-                <p class="text-sand text-sm mt-0.5">edelariva@ncf.edu.ph</p>
-              </div>
-              <button onclick="copyEissenEmail()" id="copyEmailBtn" class="px-3 py-1.5 rounded bg-mint/15 text-mint border border-mint/30 hover:bg-mint hover:text-pine transition">
-                Copy
-              </button>
-            </div>
-
-            <div class="arch-card p-4 rounded-xl">
-              <p class="text-mist">LOCATION</p>
-              <p class="text-sand text-sm mt-0.5">Naga City, Camarines Sur, Philippines</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <form onsubmit="handleContactSubmit(event)" class="arch-card p-6 sm:p-8 rounded-2xl space-y-4">
-            <h3 class="font-display font-bold text-xl text-sand">Send a Direct Message</h3>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-mono text-xs text-mist mb-1.5">YOUR NAME</label>
-                <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-lg bg-pine border border-pineBorder text-sand text-sm focus:outline-none focus:border-mint" />
-              </div>
-              <div>
-                <label class="block font-mono text-xs text-mist mb-1.5">YOUR EMAIL</label>
-                <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-lg bg-pine border border-pineBorder text-sand text-sm focus:outline-none focus:border-mint" />
-              </div>
-            </div>
-            <div>
-              <label class="block font-mono text-xs text-mist mb-1.5">SUBJECT</label>
-              <input type="text" required placeholder="Web Development Inquiry" class="w-full px-4 py-2.5 rounded-lg bg-pine border border-pineBorder text-sand text-sm focus:outline-none focus:border-mint" />
-            </div>
-            <div>
-              <label class="block font-mono text-xs text-mist mb-1.5">MESSAGE</label>
-              <textarea rows="4" required placeholder="Tell me about your project or inquiry..." class="w-full px-4 py-2.5 rounded-lg bg-pine border border-pineBorder text-sand text-sm focus:outline-none focus:border-mint"></textarea>
-            </div>
-            <div class="flex items-center justify-between pt-1">
-              <button type="submit" class="px-6 py-3 rounded-lg font-display font-semibold text-sm bg-mint hover:bg-emerald-300 text-pine transition">
-                Send Message →
-              </button>
-              <span id="formStatus" class="font-mono text-xs text-mint hidden">Message prepared!</span>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-pineBorder py-8
+      <!-- HERO SECTION -->
+      <section class="py
