@@ -7,24 +7,25 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Outfit', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            charcoal: '#0F0E0D',
-            cardDark: '#171614',
-            borderWarm: '#292623',
-            copper: '#F97316',
-            amberSoft: '#FBBF24',
-            ivory: '#F5F4F0',
-            stoneMuted: '#A19E98',
+            obsidian: '#06090F',
+            surface: '#0D131F',
+            surfaceHover: '#131C2E',
+            borderSlate: '#1E293B',
+            emeraldNeon: '#10B981',
+            cyanGlow: '#06B6D4',
+            snow: '#F8FAFC',
+            slateMuted: '#94A3B8',
           }
         }
       }
@@ -32,129 +33,155 @@
   </script>
   <style>
     body {
-      background-color: #0F0E0D;
-      color: #F5F4F0;
+      background-color: #06090F;
+      color: #F8FAFC;
       overflow-x: hidden;
     }
-    .warm-card {
-      background: linear-gradient(145deg, #191816 0%, #131210 100%);
-      border: 1px solid #292623;
+    .grid-bg {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(19, 28, 46, 0.78) 0%, rgba(13, 19, 31, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid #1E293B;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .warm-card:hover {
+    .glass-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(249, 115, 22, 0.55);
-      box-shadow: 0 18px 36px -14px rgba(249, 115, 22, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.16);
     }
     .tab-filter.active {
-      background-color: #F97316;
-      color: #0F0E0D;
-      border-color: #F97316;
+      background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+      color: #06090F;
+      border-color: transparent;
       font-weight: 700;
     }
-    .ambient-spot {
-      background: radial-gradient(circle at 80% 15%, rgba(249, 115, 22, 0.14), transparent 42%),
-                  radial-gradient(circle at 15% 70%, rgba(251, 191, 36, 0.08), transparent 45%);
+    .hero-glow {
+      background: radial-gradient(circle at 75% 18%, rgba(16, 185, 129, 0.14), transparent 40%),
+                  radial-gradient(circle at 20% 65%, rgba(6, 182, 212, 0.10), transparent 45%);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #10B981 0%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-copper selection:text-charcoal">
+<body class="font-sans antialiased selection:bg-emeraldNeon selection:text-obsidian grid-bg">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-50 bg-charcoal/85 backdrop-blur-xl border-b border-borderWarm">
+  <header class="sticky top-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-borderSlate">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3 font-display font-bold text-lg tracking-tight text-ivory">
-        <span class="w-8 h-8 rounded-full bg-copper text-charcoal flex items-center justify-center font-mono text-xs font-bold">LD</span>
-        <span>Lysander<span class="text-copper">.</span></span>
+      <a href="#home" class="flex items-center gap-3 font-display font-bold text-lg tracking-tight text-snow">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldNeon to-cyanGlow text-obsidian flex items-center justify-center font-mono text-xs font-extrabold shadow-md shadow-emeraldNeon/20">
+          NH
+        </span>
+        <span>Navarro<span class="text-emeraldNeon">.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stoneMuted">
-        <a href="#home" class="hover:text-ivory transition">Home</a>
-        <a href="#projects" class="hover:text-ivory transition">Projects</a>
-        <a href="#skills" class="hover:text-ivory transition">Skills</a>
-        <a href="#about" class="hover:text-ivory transition">About</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateMuted">
+        <a href="#home" class="hover:text-emeraldNeon transition">Home</a>
+        <a href="#projects" class="hover:text-emeraldNeon transition">Projects</a>
+        <a href="#skills" class="hover:text-emeraldNeon transition">Stack</a>
+        <a href="#about" class="hover:text-emeraldNeon transition">About</a>
       </nav>
 
-      <a href="#contact" class="px-4 py-2 rounded-full text-xs font-display font-bold bg-ivory text-charcoal hover:bg-copper hover:text-charcoal transition">
-        Let's Connect
+      <a href="#contact" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold border border-emeraldNeon/40 bg-emeraldNeon/10 text-emeraldNeon hover:bg-emeraldNeon hover:text-obsidian transition">
+        Let's Connect →
       </a>
     </div>
   </header>
 
-  <main id="home" class="ambient-spot">
+  <main id="home" class="hero-glow">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
       <!-- HERO SECTION -->
-      <section class="py-20 md:py-28 border-b border-borderWarm">
+      <section class="py-20 md:py-28 border-b border-borderSlate">
         <div class="grid lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cardDark border border-borderWarm text-xs font-mono text-amberSoft">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              OPEN FOR INTERNSHIPS & WEB PROJECTS • NAGA CITY
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-surface border border-borderSlate text-xs font-mono text-emeraldNeon">
+              <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping"></span>
+              AVAILABLE FOR INTERNSHIPS & WEB PROJECTS • NAGA CITY
             </div>
 
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.05] text-ivory">
-              Designing & building <span class="text-copper">fast, scalable</span> web experiences.
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.06] text-snow">
+              Engineering <span class="text-gradient">modern, resilient</span> web applications.
             </h1>
 
-            <p class="text-stoneMuted text-base sm:text-lg max-w-xl leading-relaxed">
-              Hi, I’m <strong class="text-ivory font-semibold">Lysander De Asis</strong> — a Full-Stack Web Developer & UI Builder crafting responsive interfaces, clean APIs, and database-driven applications.
+            <p class="text-slateMuted text-base sm:text-lg max-w-xl leading-relaxed">
+              Hi, I’m <strong class="text-snow font-semibold">Navarro Henry</strong> — a Full-Stack Web Developer & UI Builder crafting crisp interfaces, reliable APIs, and database-powered software.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#projects" class="px-6 py-3.5 rounded-full font-display font-bold text-sm bg-copper text-charcoal hover:bg-orange-400 transition shadow-lg shadow-copper/20">
-                View Featured Work ↓
+              <a href="#projects" class="px-6 py-3.5 rounded-xl font-display font-bold text-sm bg-gradient-to-r from-emeraldNeon to-cyanGlow text-obsidian hover:opacity-90 transition shadow-lg shadow-emeraldNeon/20">
+                Explore Work ↓
               </a>
-              <a href="#contact" class="px-6 py-3.5 rounded-full font-display font-semibold text-sm border border-borderWarm bg-cardDark hover:border-ivory text-ivory transition">
-                Get in Touch
+              <a href="#contact" class="px-6 py-3.5 rounded-xl font-display font-semibold text-sm border border-borderSlate bg-surface hover:border-emeraldNeon/50 text-snow transition">
+                Contact Me
               </a>
             </div>
           </div>
 
-          <!-- Right Developer Card -->
+          <!-- Right Developer Profile Terminal Card -->
           <div class="lg:col-span-5">
-            <div class="warm-card rounded-3xl p-7 space-y-6">
-              <div class="flex items-center justify-between border-b border-borderWarm pb-4">
-                <div>
-                  <p class="font-mono text-xs text-stoneMuted">DEVELOPER DOSSIER</p>
-                  <h2 class="font-display font-bold text-xl text-ivory mt-0.5">Lysander De Asis</h2>
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <!-- Window Header Bar -->
+              <div class="px-5 py-3 bg-obsidian/70 border-b border-borderSlate flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon/80"></span>
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-copper/15 text-copper border border-copper/30">
-                  Full-Stack
-                </span>
+                <span class="font-mono text-[11px] text-slateMuted">navarro.profile.json</span>
               </div>
 
-              <div class="space-y-3 text-sm">
-                <div class="flex items-center justify-between py-1.5 border-b border-borderWarm/60">
-                  <span class="text-stoneMuted font-mono text-xs">Specialization</span>
-                  <span class="text-ivory font-medium">React, Next.js & SQL Systems</span>
+              <div class="p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-borderSlate pb-4">
+                  <div>
+                    <p class="font-mono text-[11px] text-cyanGlow uppercase tracking-wider">Developer Profile</p>
+                    <h2 class="font-display font-bold text-xl text-snow mt-0.5">Navarro Henry</h2>
+                  </div>
+                  <span class="px-3 py-1 rounded-lg text-xs font-mono bg-emeraldNeon/10 text-emeraldNeon border border-emeraldNeon/30">
+                    Full-Stack
+                  </span>
                 </div>
-                <div class="flex items-center justify-between py-1.5 border-b border-borderWarm/60">
-                  <span class="text-stoneMuted font-mono text-xs">Institution</span>
-                  <span class="text-ivory font-medium">Naga College Foundation</span>
-                </div>
-                <div class="flex items-center justify-between py-1.5 border-b border-borderWarm/60">
-                  <span class="text-stoneMuted font-mono text-xs">Location</span>
-                  <span class="text-ivory font-medium">Naga City, Camarines Sur</span>
-                </div>
-                <div class="flex items-center justify-between py-1.5">
-                  <span class="text-stoneMuted font-mono text-xs">Email</span>
-                  <span class="text-copper font-mono text-xs">ldeasis@ncf.edu.ph</span>
-                </div>
-              </div>
 
-              <div class="grid grid-cols-3 gap-3 pt-1">
-                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderWarm text-center">
-                  <p class="font-display font-extrabold text-xl text-copper">15+</p>
-                  <p class="text-[11px] text-stoneMuted mt-0.5">Web Builds</p>
+                <div class="space-y-3 text-sm">
+                  <div class="flex items-center justify-between py-1.5 border-b border-borderSlate/60">
+                    <span class="text-slateMuted font-mono text-xs">Core Focus</span>
+                    <span class="text-snow font-medium">React, Next.js & SQL Systems</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1.5 border-b border-borderSlate/60">
+                    <span class="text-slateMuted font-mono text-xs">Institution</span>
+                    <span class="text-snow font-medium">Naga College Foundation</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1.5 border-b border-borderSlate/60">
+                    <span class="text-slateMuted font-mono text-xs">Location</span>
+                    <span class="text-snow font-medium">Naga City, Camarines Sur</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1.5">
+                    <span class="text-slateMuted font-mono text-xs">Email</span>
+                    <span class="text-emeraldNeon font-mono text-xs">nhenry@ncf.edu.ph</span>
+                  </div>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderWarm text-center">
-                  <p class="font-display font-extrabold text-xl text-amberSoft">UI/UX</p>
-                  <p class="text-[11px] text-stoneMuted mt-0.5">Modern Design</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderWarm text-center">
-                  <p class="font-display font-extrabold text-xl text-ivory">100%</p>
-                  <p class="text-[11px] text-stoneMuted mt-0.5">Responsive</p>
+
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                  <div class="p-3 rounded-xl bg-obsidian/80 border border-borderSlate text-center">
+                    <p class="font-display font-bold text-xl text-emeraldNeon">15+</p>
+                    <p class="text-[11px] text-slateMuted mt-0.5">Projects Built</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-obsidian/80 border border-borderSlate text-center">
+                    <p class="font-display font-bold text-xl text-cyanGlow">UI/UX</p>
+                    <p class="text-[11px] text-slateMuted mt-0.5">Clean Systems</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-obsidian/80 border border-borderSlate text-center">
+                    <p class="font-display font-bold text-xl text-snow">100%</p>
+                    <p class="text-[11px] text-slateMuted mt-0.5">Responsive</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -163,17 +190,17 @@
       </section>
 
       <!-- FEATURED PROJECTS -->
-      <section id="projects" class="py-20 border-b border-borderWarm space-y-10">
+      <section id="projects" class="py-20 border-b border-borderSlate space-y-10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p class="font-mono text-xs text-copper uppercase tracking-widest mb-2">01 / Selected Work</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">Featured Projects</h2>
+            <p class="font-mono text-xs text-emeraldNeon uppercase tracking-widest mb-2">// 01. Selected Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-snow">Featured Projects</h2>
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button onclick="filterProjects('all', this)" class="tab-filter active px-4 py-1.5 rounded-full text-xs font-mono border border-borderWarm transition">All</button>
-            <button onclick="filterProjects('fullstack', this)" class="tab-filter px-4 py-1.5 rounded-full text-xs font-mono border border-borderWarm bg-cardDark text-stoneMuted transition">Full-Stack</button>
-            <button onclick="filterProjects('frontend', this)" class="tab-filter px-4 py-1.5 rounded-full text-xs font-mono border border-borderWarm bg-cardDark text-stoneMuted transition">Frontend UI</button>
+            <button onclick="filterProjects('all', this)" class="tab-filter active px-4 py-1.5 rounded-xl text-xs font-mono border border-borderSlate transition">All</button>
+            <button onclick="filterProjects('fullstack', this)" class="tab-filter px-4 py-1.5 rounded-xl text-xs font-mono border border-borderSlate bg-surface text-slateMuted transition">Full-Stack</button>
+            <button onclick="filterProjects('frontend', this)" class="tab-filter px-4 py-1.5 rounded-xl text-xs font-mono border border-borderSlate bg-surface text-slateMuted transition">Frontend UI</button>
           </div>
         </div>
 
@@ -181,73 +208,73 @@
       </section>
 
       <!-- SKILLS & CAPABILITIES -->
-      <section id="skills" class="py-20 border-b border-borderWarm space-y-10">
+      <section id="skills" class="py-20 border-b border-borderSlate space-y-10">
         <div>
-          <p class="font-mono text-xs text-copper uppercase tracking-widest mb-2">02 / Technical Arsenal</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">Skills & Technologies</h2>
+          <p class="font-mono text-xs text-emeraldNeon uppercase tracking-widest mb-2">// 02. Technical Stack</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-snow">Skills & Technologies</h2>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="warm-card p-6 rounded-2xl space-y-3">
-            <span class="font-mono text-xs text-copper">01 // FRONTEND</span>
-            <h3 class="font-display font-bold text-lg text-ivory">Client Architecture</h3>
-            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
-              <li>• React & Next.js</li>
-              <li>• TypeScript / ES6+</li>
-              <li>• Tailwind CSS</li>
-              <li>• Shadcn UI</li>
+          <div class="glass-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-emeraldNeon">01 / FRONTEND</span>
+            <h3 class="font-display font-bold text-lg text-snow">Client Architecture</h3>
+            <ul class="space-y-2 text-sm text-slateMuted font-mono">
+              <li>→ React & Next.js</li>
+              <li>→ TypeScript / ES6+</li>
+              <li>→ Tailwind CSS</li>
+              <li>→ Shadcn UI</li>
             </ul>
           </div>
 
-          <div class="warm-card p-6 rounded-2xl space-y-3">
-            <span class="font-mono text-xs text-amberSoft">02 // BACKEND</span>
-            <h3 class="font-display font-bold text-lg text-ivory">APIs & Server</h3>
-            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
-              <li>• Node.js & Express</li>
-              <li>• REST APIs & GraphQL</li>
-              <li>• Auth & Validation</li>
-              <li>• Server Actions</li>
+          <div class="glass-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-cyanGlow">02 / BACKEND</span>
+            <h3 class="font-display font-bold text-lg text-snow">APIs & Server</h3>
+            <ul class="space-y-2 text-sm text-slateMuted font-mono">
+              <li>→ Node.js & Express</li>
+              <li>→ REST APIs & GraphQL</li>
+              <li>→ Auth & Validation</li>
+              <li>→ Server Actions</li>
             </ul>
           </div>
 
-          <div class="warm-card p-6 rounded-2xl space-y-3">
-            <span class="font-mono text-xs text-copper">03 // DATABASES</span>
-            <h3 class="font-display font-bold text-lg text-ivory">Data Management</h3>
-            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
-              <li>• MySQL</li>
-              <li>• Oracle Database</li>
-              <li>• Relational Modeling</li>
-              <li>• Query Optimization</li>
+          <div class="glass-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-emeraldNeon">03 / DATABASES</span>
+            <h3 class="font-display font-bold text-lg text-snow">Data Engineering</h3>
+            <ul class="space-y-2 text-sm text-slateMuted font-mono">
+              <li>→ MySQL</li>
+              <li>→ Oracle Database</li>
+              <li>→ Relational Modeling</li>
+              <li>→ Query Optimization</li>
             </ul>
           </div>
 
-          <div class="warm-card p-6 rounded-2xl space-y-3">
-            <span class="font-mono text-xs text-amberSoft">04 // WORKFLOW</span>
-            <h3 class="font-display font-bold text-lg text-ivory">Tools & Deployment</h3>
-            <ul class="space-y-1.5 text-sm text-stoneMuted font-mono">
-              <li>• Git & GitHub</li>
-              <li>• Vercel CI/CD</li>
-              <li>• Figma Prototyping</li>
-              <li>• Postman & VS Code</li>
+          <div class="glass-card p-6 rounded-2xl space-y-3">
+            <span class="font-mono text-xs text-cyanGlow">04 / WORKFLOW</span>
+            <h3 class="font-display font-bold text-lg text-snow">Tools & Deployment</h3>
+            <ul class="space-y-2 text-sm text-slateMuted font-mono">
+              <li>→ Git & GitHub</li>
+              <li>→ Vercel CI/CD</li>
+              <li>→ Figma Prototyping</li>
+              <li>→ Postman & VS Code</li>
             </ul>
           </div>
         </div>
       </section>
 
       <!-- ABOUT SECTION -->
-      <section id="about" class="py-20 border-b border-borderWarm">
+      <section id="about" class="py-20 border-b border-borderSlate">
         <div class="grid md:grid-cols-12 gap-10 items-start">
           <div class="md:col-span-4">
-            <p class="font-mono text-xs text-copper uppercase tracking-widest mb-2">03 / Background</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">About Lysander</h2>
+            <p class="font-mono text-xs text-emeraldNeon uppercase tracking-widest mb-2">// 03. Background</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-snow">About Navarro</h2>
           </div>
 
-          <div class="md:col-span-8 space-y-5 text-stoneMuted text-base leading-relaxed">
+          <div class="md:col-span-8 space-y-5 text-slateMuted text-base leading-relaxed">
             <p>
-              Hello! I’m <strong class="text-ivory">Lysander De Asis</strong>, a passionate developer based in Naga City, Philippines. I specialize in building modern, responsive, and user-friendly web applications—combining thoughtful front-end design with structured back-end systems.
+              Hello! I’m <strong class="text-snow">Navarro Henry</strong>, a web developer based in Naga City, Philippines. I focus on building fast, responsive, and intuitive web applications—bridging clean UI design with dependable back-end logic.
             </p>
             <p>
-              Whether designing component libraries or integrating relational databases like MySQL and Oracle, I enjoy solving complex problems and collaborating with teams to ship reliable digital products.
+              From crafting reusable component systems to architecting relational databases in MySQL and Oracle, I enjoy solving technical challenges and turning ideas into production-ready software.
             </p>
           </div>
         </div>
@@ -257,58 +284,58 @@
       <section id="contact" class="py-20">
         <div class="grid lg:grid-cols-12 gap-10">
           <div class="lg:col-span-5 space-y-5">
-            <p class="font-mono text-xs text-copper uppercase tracking-widest">04 / Contact</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ivory">
-              Let’s build something meaningful.
+            <p class="font-mono text-xs text-emeraldNeon uppercase tracking-widest">// 04. Contact</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-snow">
+              Let’s build something impactful.
             </h2>
-            <p class="text-stoneMuted text-sm sm:text-base leading-relaxed">
-              Have a project idea, collaboration opportunity, or question? Send a message or copy my email below.
+            <p class="text-slateMuted text-sm sm:text-base leading-relaxed">
+              Have a project in mind, an internship opportunity, or a technical question? Reach out directly or copy my email below.
             </p>
 
             <div class="space-y-3 pt-2 font-mono text-xs">
-              <div class="warm-card p-4 rounded-2xl flex items-center justify-between">
+              <div class="glass-card p-4 rounded-2xl flex items-center justify-between">
                 <div>
-                  <p class="text-stoneMuted">EMAIL ADDRESS</p>
-                  <p class="text-ivory text-sm mt-0.5">ldeasis@ncf.edu.ph</p>
+                  <p class="text-slateMuted">EMAIL ADDRESS</p>
+                  <p class="text-snow text-sm mt-0.5">nhenry@ncf.edu.ph</p>
                 </div>
-                <button onclick="copyEmail()" id="copyEmailBtn" class="px-3.5 py-1.5 rounded-full bg-copper/15 text-copper border border-copper/30 hover:bg-copper hover:text-charcoal font-bold transition">
+                <button onclick="copyEmail()" id="copyEmailBtn" class="px-3.5 py-1.5 rounded-xl bg-emeraldNeon/15 text-emeraldNeon border border-emeraldNeon/30 hover:bg-emeraldNeon hover:text-obsidian font-bold transition">
                   Copy
                 </button>
               </div>
 
-              <div class="warm-card p-4 rounded-2xl">
-                <p class="text-stoneMuted">BASED IN</p>
-                <p class="text-ivory text-sm mt-0.5">Naga City, Camarines Sur, Philippines</p>
+              <div class="glass-card p-4 rounded-2xl">
+                <p class="text-slateMuted">LOCATION</p>
+                <p class="text-snow text-sm mt-0.5">Naga City, Camarines Sur, Philippines</p>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-7">
-            <form onsubmit="handleFormSubmit(event)" class="warm-card p-6 sm:p-8 rounded-3xl space-y-4">
-              <h3 class="font-display font-bold text-xl text-ivory">Send a Direct Message</h3>
+            <form onsubmit="handleFormSubmit(event)" class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
+              <h3 class="font-display font-bold text-xl text-snow">Send a Message</h3>
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block font-mono text-xs text-stoneMuted mb-1.5">YOUR NAME</label>
-                  <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper" />
+                  <label class="block font-mono text-xs text-slateMuted mb-1.5">YOUR NAME</label>
+                  <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSlate text-snow text-sm focus:outline-none focus:border-emeraldNeon" />
                 </div>
                 <div>
-                  <label class="block font-mono text-xs text-stoneMuted mb-1.5">YOUR EMAIL</label>
-                  <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper" />
+                  <label class="block font-mono text-xs text-slateMuted mb-1.5">YOUR EMAIL</label>
+                  <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSlate text-snow text-sm focus:outline-none focus:border-emeraldNeon" />
                 </div>
               </div>
               <div>
-                <label class="block font-mono text-xs text-stoneMuted mb-1.5">SUBJECT</label>
-                <input type="text" required placeholder="Project Inquiry / Collaboration" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper" />
+                <label class="block font-mono text-xs text-slateMuted mb-1.5">SUBJECT</label>
+                <input type="text" required placeholder="Project Inquiry / Collaboration" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSlate text-snow text-sm focus:outline-none focus:border-emeraldNeon" />
               </div>
               <div>
-                <label class="block font-mono text-xs text-stoneMuted mb-1.5">MESSAGE</label>
-                <textarea rows="4" required placeholder="Tell me about your project..." class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-borderWarm text-ivory text-sm focus:outline-none focus:border-copper"></textarea>
+                <label class="block font-mono text-xs text-slateMuted mb-1.5">MESSAGE</label>
+                <textarea rows="4" required placeholder="Tell me about your project..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSlate text-snow text-sm focus:outline-none focus:border-emeraldNeon"></textarea>
               </div>
               <div class="flex items-center justify-between pt-1">
-                <button type="submit" class="px-6 py-3 rounded-full font-display font-bold text-sm bg-copper text-charcoal hover:bg-orange-400 transition">
+                <button type="submit" class="px-6 py-3 rounded-xl font-display font-bold text-sm bg-gradient-to-r from-emeraldNeon to-cyanGlow text-obsidian hover:opacity-90 transition">
                   Send Message →
                 </button>
-                <span id="statusMsg" class="font-mono text-xs text-emerald-400 hidden">Message sent! Thank you.</span>
+                <span id="statusMsg" class="font-mono text-xs text-emeraldNeon hidden">Message sent! Thank you.</span>
               </div>
             </form>
           </div>
@@ -318,8 +345,8 @@
     </div>
   </main>
 
-  <footer class="border-t border-borderWarm py-8 text-center font-mono text-xs text-stoneMuted">
-    © <span id="year"></span> Lysander De Asis • Built in Naga City, Philippines
+  <footer class="border-t border-borderSlate py-8 text-center font-mono text-xs text-slateMuted">
+    © <span id="year"></span> Navarro Henry • Built in Naga City, Philippines
   </footer>
 
   <script>
@@ -348,9 +375,9 @@
         title: "Developer Portfolio & UI Showcase",
         category: "frontend",
         badge: "Frontend UI",
-        description: "Warm obsidian and sunset copper personal portfolio featuring interactive project filtering and responsive layouts.",
+        description: "Midnight slate and electric emerald personal portfolio featuring interactive project filtering and responsive layouts.",
         tech: ["HTML5", "Tailwind CSS", "JavaScript"],
-        liveUrl: "#",
+        liveUrl: "https://navarro1.vercel.app/",
         repoUrl: "https://github.com/"
       }
     ];
@@ -360,23 +387,23 @@
       const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
 
       grid.innerHTML = items.map((p, i) => `
-        <article class="warm-card rounded-3xl p-6 flex flex-col justify-between">
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs px-3 py-1 rounded-full bg-copper/15 text-copper border border-copper/30">${p.badge}</span>
-              <span class="font-mono text-xs text-stoneMuted">0${i + 1}</span>
+              <span class="font-mono text-xs px-3 py-1 rounded-lg bg-emeraldNeon/10 text-emeraldNeon border border-emeraldNeon/30">${p.badge}</span>
+              <span class="font-mono text-xs text-slateMuted">0${i + 1}</span>
             </div>
-            <h3 class="font-display font-bold text-xl text-ivory mb-2">${p.title}</h3>
-            <p class="text-sm text-stoneMuted leading-relaxed mb-5">${p.description}</p>
+            <h3 class="font-display font-bold text-xl text-snow mb-2">${p.title}</h3>
+            <p class="text-sm text-slateMuted leading-relaxed mb-5">${p.description}</p>
           </div>
 
           <div>
-            <div class="flex flex-wrap gap-1.5 mb-5 pt-4 border-t border-borderWarm">
-              ${p.tech.map(t => `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-charcoal border border-borderWarm text-ivory">${t}</span>`).join('')}
+            <div class="flex flex-wrap gap-1.5 mb-5 pt-4 border-t border-borderSlate">
+              ${p.tech.map(t => `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-obsidian border border-borderSlate text-snow">${t}</span>`).join('')}
             </div>
             <div class="flex items-center justify-between font-mono text-xs">
-              <a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="text-copper hover:underline">Live Demo ↗</a>
-              <a href="${p.repoUrl}" target="_blank" rel="noreferrer" class="text-stoneMuted hover:text-ivory">Source Code</a>
+              <a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="text-emeraldNeon hover:underline">Live Demo ↗</a>
+              <a href="${p.repoUrl}" target="_blank" rel="noreferrer" class="text-slateMuted hover:text-snow">Source Code</a>
             </div>
           </div>
         </article>
@@ -386,15 +413,15 @@
     function filterProjects(category, btn) {
       document.querySelectorAll('.tab-filter').forEach(b => {
         b.classList.remove('active');
-        b.classList.add('bg-cardDark', 'text-stoneMuted');
+        b.classList.add('bg-surface', 'text-slateMuted');
       });
       btn.classList.add('active');
-      btn.classList.remove('bg-cardDark', 'text-stoneMuted');
+      btn.classList.remove('bg-surface', 'text-slateMuted');
       renderProjects(category);
     }
 
     function copyEmail() {
-      navigator.clipboard.writeText('ldeasis@ncf.edu.ph');
+      navigator.clipboard.writeText('nhenry@ncf.edu.ph');
       const btn = document.getElementById('copyEmailBtn');
       btn.textContent = 'Copied!';
       setTimeout(() => btn.textContent = 'Copy', 1800);
